@@ -16,7 +16,8 @@ async function db(env, query = "", options = {}) {
   if (key.startsWith("eyJ")) headers.Authorization = `Bearer ${key}`;
 
   const response = await fetch(
-    `${env.SUPABASE_URL.replace(/\\/+$/, "")}/rest/v1/videos${query}`,
+  const baseUrl = env.SUPABASE_URL.endsWith("/") ? env.SUPABASE_URL.slice(0, -1) : env.SUPABASE_URL;
+    `${baseUrl}/rest/v1/videos${query}`,
     { ...options, headers: { ...headers, ...options.headers } }
   );
 
